@@ -1,8 +1,6 @@
 const { client } = require("../db");
 const bcrypt = require("bcrypt");
-const queryString = require("query-string");
-const request = require("request");
-const requestPromise = require("request-promise-native");
+const httpGet = require("../utils/http");
 // const sanitizeQuotes = require("../utils/sanitizequotes");
 const sanitizeSymbols = require("../utils/sanitizesymbols")
 const updatePortfolio = require('../utils/updateportfolio');
@@ -30,11 +28,11 @@ module.exports = async (email, pass) => {
       throw { status: 200, msg: "Incorrect password" };
     } else {
       // Get all symbols listed from Finnhub API
-      let url = "https://finnhub.io/api/v1/stock/symbol?" + queryString.stringify({
+      let url = "https://finnhub.io/api/v1/stock/symbol?" + new URLSearchParams({
         exchange: "US",
         token: process.env.FINNHUB_API_KEY
       })
-      let symbols = await requestPromise.get(url);
+      let symbols = await httpGet(url);
       symbols = JSON.parse(symbols);
       symbols = sanitizeSymbols(symbols);
       
