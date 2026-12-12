@@ -7,18 +7,18 @@
 
         <v-row>
           <v-col align="center" justify="center">
-            <p class="display-2">Login</p>
+            <p class="text-h3">Login</p>
           </v-col>
         </v-row>
 
         <v-container>
           <v-form @submit.prevent="submit()" v-model="valid">
 
-            <v-text-field type="email" label="Email" id="email" name="email" background-color="#eeeeee" v-model="email" :rules="[rules.required, rules.email]" outlined required></v-text-field>
+            <v-text-field type="email" label="Email" id="email" name="email" bg-color="#eeeeee" v-model="email" :rules="[rules.required, rules.email]" variant="outlined" required></v-text-field>
 
-            <v-text-field type="password" label="Password" id="pass" name="pass" background-color="#eeeeee" v-model="pass" :rules="[rules.required]" outlined required></v-text-field>
+            <v-text-field type="password" label="Password" id="pass" name="pass" bg-color="#eeeeee" v-model="pass" :rules="[rules.required]" variant="outlined" required></v-text-field>
 
-            <v-btn type="submit" color="green" :loading="submitted" :disabled="!valid" large>Login</v-btn>
+            <v-btn type="submit" color="green" :loading="submitted" :disabled="!valid" size="large">Login</v-btn>
           </v-form>
         </v-container>
 
@@ -51,6 +51,7 @@
 */
 
 import reverse from '../utils/reverse';
+import http from '../utils/http';
 
 export default {
   data() {
@@ -79,7 +80,7 @@ export default {
       this.submitted = true;
       this.err = false;
       if (this.valid) {
-        this.$http.post(`${process.env.VUE_APP_BACKEND_URL}/login`, { email: this.email, pass: this.pass }).then((res)=> {
+        http.post('/login', { email: this.email, pass: this.pass }).then((res)=> {
           //console.log(res);
 
           // If the body is a string then it is a user defined err exception, so render to screen

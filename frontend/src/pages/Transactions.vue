@@ -4,7 +4,7 @@
     <span class="subtitle font-italic">Latest to earliest</span>
     <compHeader></compHeader>
     <v-card v-for="(item, index) of transactions" :key="index" class="my-3" color="#eeeeee" flat>
-      <v-card-title class="title font-weight-regular">
+      <v-card-title class="text-h6 font-weight-regular">
         <v-row dense>
           <v-col align="center">BUY ({{item.symbol}})</v-col>
           <v-divider vertical></v-divider>
@@ -47,8 +47,8 @@ export default {
   },
   created() {
     let user = JSON.parse(sessionStorage.getItem("user"));
-    this.$set(this.$store.state.user, "transactions", user.transactions)
-    this.$set(this.$store.state.user, "name", user.name)
+    this.$store.state.user.transactions = user.transactions;
+    this.$store.state.user.name = user.name;
     //console.log(this.$store.state);
 
   }
