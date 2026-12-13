@@ -1,7 +1,5 @@
 const { client } = require("../db");
-const queryString = require("query-string");
-const request = require("request");
-const requestPromise = require("request-promise-native");
+const httpGet = require("./http");
 const sanitizeQuotes = require("./sanitizequotes");
 const sanitizeOpen = require('../utils/sanitizeopen');
 
@@ -31,12 +29,12 @@ module.exports = async (user) => {
     // Build an array of promises requesting the quote for each symbol from symbolSet
     let quotePromiseArr = [];
     for (let sym of symbolSet) {
-      const url = "https://www.alphavantage.co/query?" + queryString.stringify({
+      const url = "https://www.alphavantage.co/query?" + new URLSearchParams({
         function: "GLOBAL_QUOTE",
         symbol: sym,
         apikey: process.env.ALPHA_VANTAGE_API_KEY 
     });
-      quotePromiseArr.push(requestPromise.get(url));
+      quotePromiseArr.push(httpGet(url));
     }
     const quotes = await Promise.all(quotePromiseArr);
     // quotes = JSON.parse(quotes);

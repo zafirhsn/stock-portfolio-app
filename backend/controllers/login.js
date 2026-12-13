@@ -16,7 +16,7 @@ module.exports = async (req, res, next) => {
   }
   try {
     let { user, ohlc, symbols } = await loginService(req.body.email, req.body.pass);
-    let token = await jwt.sign({user: user}, process.env.SECRET_KEY, {expiresIn: "1d"});
+    let token = jwt.sign({user: user}, process.env.SECRET_KEY, {expiresIn: "1d"});
 
     return res.send({ token, ohlc, symbols });
 

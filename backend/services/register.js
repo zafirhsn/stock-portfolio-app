@@ -40,7 +40,7 @@ module.exports = async (name, email, pass) => {
     let resultDoc = await collection.insertOne(user)
 
     // If a user was successfully inserted, then return, otherwise, throw 
-    if (resultDoc.insertedCount) {
+    if (resultDoc.insertedId) {
       return
     } else {
       throw "Failed to insert user in db"

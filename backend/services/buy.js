@@ -1,7 +1,5 @@
 const { client } = require("../db");
-const queryString = require("query-string");
-const request = require("request");
-const requestPromise = require("request-promise-native");
+const httpGet = require("../utils/http");
 const sanitizeQuotes = require("../utils/sanitizequotes");
 const sanitizeOpen = require('../utils/sanitizeopen');
 
@@ -23,8 +21,12 @@ module.exports = async (ticker, quantity, payload) => {
   console.log(result);
 
   // Retrieve quote for ticker symbol from Alpha Vantage API
-  url = `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${ticker.toLowerCase()}&apikey=${process.env.ALPHA_VANTAGE_API_KEY}`
-  let quote = await requestPromise.get(url);
+  const url = "https://www.alphavantage.co/query?" + new URLSearchParams({
+    function: "GLOBAL_QUOTE",
+    symbol: ticker.toLowerCase(),
+    apikey: process.env.ALPHA_VANTAGE_API_KEY
+  });
+  let quote = await httpGet(url);
   quote = JSON.parse(quote);
   console.log(quote);
 
