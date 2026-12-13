@@ -33,5 +33,5 @@ export const routes = [
       }
     }
   },
-  { path: '*', component: Login}
+  { path: '/:pathMatch(.*)*', component: Login}
 ]

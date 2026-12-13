@@ -1,9 +1,9 @@
 <template>
-    <v-app-bar fixed elevate-on-scroll height="80" color="white">
+    <v-app-bar scroll-behavior="elevate" height="80" color="white">
       <v-spacer></v-spacer>
-      <v-btn to="/home" small class="mr-3" depressed>Portfolio</v-btn>
-      <v-btn to="/transactions" small class="mr-3" depressed>Transactions</v-btn>
-      <v-btn to="/login" color="error" @click="logout()" small depressed>Logout</v-btn>
+      <v-btn to="/home" size="small" class="mr-3" variant="flat">Portfolio</v-btn>
+      <v-btn to="/transactions" size="small" class="mr-3" variant="flat">Transactions</v-btn>
+      <v-btn to="/login" color="error" @click="logout()" size="small" variant="flat">Logout</v-btn>
     </v-app-bar>
 
 </template>

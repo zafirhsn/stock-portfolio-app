@@ -7,23 +7,23 @@
         
         <v-row>
           <v-col align="center" justify="center">
-            <p class="display-2">Register</p>
+            <p class="text-h3">Register</p>
           </v-col>
         </v-row>
 
         <v-container>
           <v-form @submit.prevent="submit()" v-model="valid">
 
-            <v-text-field label="Name" id="name" name="name" background-color="#eeeeee" v-model="name" :rules="[rules.required]" outlined required></v-text-field>
+            <v-text-field label="Name" id="name" name="name" bg-color="#eeeeee" v-model="name" :rules="[rules.required]" variant="outlined" required></v-text-field>
 
-            <v-text-field type="email" label="Email" id="email" name="email" background-color="#eeeeee" v-model="email" :rules="[rules.required, rules.email]" outlined required></v-text-field>
+            <v-text-field type="email" label="Email" id="email" name="email" bg-color="#eeeeee" v-model="email" :rules="[rules.required, rules.email]" variant="outlined" required></v-text-field>
 
 
-            <v-text-field type="password" label="Password" id="pass" name="pass" background-color="#eeeeee" v-model="pass" hint="8-32 characters long, 1 number, 1 symbol, and 1 letter" :rules="[rules.required, rules.len, rules.num, rules.letter, rules.symbol]" outlined required></v-text-field>
+            <v-text-field type="password" label="Password" id="pass" name="pass" bg-color="#eeeeee" v-model="pass" hint="8-32 characters long, 1 number, 1 symbol, and 1 letter" :rules="[rules.required, rules.len, rules.num, rules.letter, rules.symbol]" variant="outlined" required></v-text-field>
 
-            <v-text-field type="password" label="Re-type password" id="repass" name="repass" background-color="#eeeeee" v-model="repass" :rules="[rules.required, rules.match]" outlined required></v-text-field>
+            <v-text-field type="password" label="Re-type password" id="repass" name="repass" bg-color="#eeeeee" v-model="repass" :rules="[rules.required, rules.match]" variant="outlined" required></v-text-field>
 
-            <v-btn type="submit" color="green" :loading="submitted" :disabled="!valid" large>Register</v-btn>
+            <v-btn type="submit" color="green" :loading="submitted" :disabled="!valid" size="large">Register</v-btn>
           </v-form>
         </v-container>
 
@@ -50,6 +50,7 @@
 </template>
 
 <script>
+import http from '../utils/http';
 
 /**
  * Registers users using name, email, and password. Performs validation of email and password.
@@ -102,7 +103,7 @@ export default {
       this.err = false;
       if (this.valid) {
         this.err = false;
-        this.$http.post(`${process.env.VUE_APP_BACKEND_URL}/register`, { name: this.name, email: this.email, pass: this.pass }).then((res)=>{
+        http.post('/register', { name: this.name, email: this.email, pass: this.pass }).then((res)=>{
             //console.log(res)
 
             if (res.body !== 'OK') {

@@ -3,7 +3,7 @@
     
     <!-- Use v-for loop to render each transaction from state -->
     <v-card v-for="(item, index) of portfolio" :key="index" class="my-3" :color="color(item)" flat>
-      <v-card-title class="title font-weight-regular">
+      <v-card-title class="text-h6 font-weight-regular">
         <v-row dense>
           <v-col align="center">{{item.symbol}}</v-col>
           <v-divider vertical></v-divider>
@@ -45,12 +45,12 @@ export default {
      */
     color(item) {
       if ((item.value / item.shares) > this.$store.state.ohlc[item.symbol].open) {
-        return 'green lighten-3'
+        return 'green-lighten-3'
       }
       else if ((item.value / item.shares) < this.$store.state.ohlc[item.symbol].open) {
-        return 'red lighten-3'
+        return 'red-lighten-3'
       } else {
-        return 'grey lighten-2'
+        return 'grey-lighten-2'
       }
     }
   }

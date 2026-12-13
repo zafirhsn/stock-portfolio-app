@@ -2,60 +2,32 @@
   "name": "frontend",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint",
-    "docs": "jsdoc -c config.json",
-    "styleguide": "vue-cli-service styleguidist",
-    "styleguide:build": "vue-cli-service styleguidist:build"
+    "dev": "vite",
+    "serve": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src"
+  },
+  "engines": {
+    "node": ">=20.19"
   },
   "dependencies": {
-    "core-js": "^3.6.4",
-    "dotenv": "^8.2.0",
-    "vue": "^2.6.11",
-    "vue-loader": "^17.0.1",
-    "vue-resource": "^1.5.1",
-    "vue-router": "^3.2.0",
-    "vuetify": "^2.2.11",
-    "vuex": "^3.4.0"
+    "@mdi/font": "^7.4.47",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5",
+    "vuetify": "^3.13.8",
+    "vuex": "^4.1.0"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "^4.3.0",
-    "@vue/cli-plugin-eslint": "^5.0.8",
-    "@vue/cli-service": "^5.0.8",
-    "babel-eslint": "^10.1.0",
-    "eslint": "^7.32.0",
-    "eslint-plugin-vue": "^6.2.2",
-    "jsdoc": "^3.6.4",
-    "sass": "^1.19.0",
-    "sass-loader": "^8.0.0",
-    "vue-cli-plugin-styleguidist": "^4.54.4",
-    "vue-cli-plugin-vuetify": "^2.0.5",
-    "vue-template-compiler": "^2.6.11",
-    "vuetify-loader": "1.7"
-  },
-  "eslintConfig": {
-    "root": true,
-    "env": {
-      "node": true
-    },
-    "extends": [
-      "plugin:vue/essential",
-      "eslint:recommended"
-    ],
-    "parserOptions": {
-      "parser": "babel-eslint"
-    },
-    "rules": {
-      "no-cond-assign": 0,
-      "no-prototype-builtins": 0,
-      "no-useless-escape": 0
-    }
-  },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead"
-  ]
+    "@eslint/js": "^9.39.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "sass-embedded": "^1.109.0",
+    "vite": "^8.4.2",
+    "vite-plugin-vuetify": "^2.1.3"
+  }
 }

@@ -19,12 +19,12 @@
       <h1 class="my-5">Cash - ${{cash}}</h1>
       <v-form @submit.prevent="buy()" v-model="valid">
 
-        <v-autocomplete background-color="#eeeeee" placeholder="Ticker" v-model="ticker" :rules="[rules.required]" :items="symbols" hide-no-data outlined full-width>
+        <v-autocomplete bg-color="#eeeeee" placeholder="Ticker" persistent-placeholder v-model="ticker" :rules="[rules.required]" :items="symbols" hide-no-data variant="outlined">
         </v-autocomplete>
 
-        <v-text-field type="text" label="Quantity" id="quantity" name="quantity" background-color="#eeeeee" v-model="quantity" :rules="[rules.required, rules.integer]" outlined required></v-text-field>
+        <v-text-field type="text" label="Quantity" id="quantity" name="quantity" bg-color="#eeeeee" v-model="quantity" :rules="[rules.required, rules.integer]" variant="outlined" required></v-text-field>
 
-        <v-btn type="submit" color="green" class="mt-10" :loading="submitted" :disabled="!valid" large block>Buy</v-btn>
+        <v-btn type="submit" color="green" class="mt-10" :loading="submitted" :disabled="!valid" size="large" block>Buy</v-btn>
       </v-form>
       <v-alert type="error" class="mt-10" v-if="err">{{errMsg}}</v-alert>
       <v-alert type="success" class="mt-10" v-if="success">{{successMsg}}</v-alert>
@@ -45,6 +45,7 @@
 import Header from '../components/_Header.vue';
 import Portfolio from '../components/_Portfolio.vue';
 import reverse from '../utils/reverse';
+import http from '../utils/http';
 
 export default {
   data() {
@@ -96,11 +97,9 @@ export default {
       this.submitted = true;
 
       // Make buy request to server
-      this.$http.post(`${process.env.VUE_APP_BACKEND_URL}/buy`, 
+      http.post('/buy', 
       { ticker: this.ticker, quantity: this.quantity }, {
-        headers: {
-          "Authorization": `Bearer ${this.$store.state.token}`
-        }
+        token: this.$store.state.token
       }).then((res)=> {
 
         //console.log(res);
@@ -131,8 +130,8 @@ export default {
           let key = Object.keys(res.body.ohlc)[0];
           ohlc[key] = res.body.ohlc[key];
 
-          this.$set(this.$store.state, "user", user)
-          this.$set(this.$store.state, "ohlc" , ohlc);
+          this.$store.state.user = user;
+          this.$store.state.ohlc = ohlc;
 
           sessionStorage.setItem("user", JSON.stringify(user));
           sessionStorage.setItem("ohlc", JSON.stringify(ohlc));
@@ -156,25 +155,23 @@ export default {
     let symbols = JSON.parse(sessionStorage.getItem("symbols"));
     let ohlc = JSON.parse(sessionStorage.getItem("ohlc"))
 
-    this.$set(this.$store.state, "ohlc", ohlc);
-    this.$set(this.$store.state, "token", token);
-    this.$set(this.$store.state, "user", user);
-    this.$set(this.$store.state, "symbols", symbols);
+    this.$store.state.ohlc = ohlc;
+    this.$store.state.token = token;
+    this.$store.state.user = user;
+    this.$store.state.symbols = symbols;
   },
   mounted() {
     // Updates portfolio values with new data every 30 seconds
     let poll = () => {
       if (this.$store.state.user.portfolio.length) {
-        this.$http.get(`${process.env.VUE_APP_BACKEND_URL}/update`, {
-          headers: {
-            "Authorization": `Bearer ${this.$store.state.token}`
-          }
+        http.get('/update', {
+          token: this.$store.state.token
         }).then(res=> {
 
           let user = JSON.parse(sessionStorage.getItem("user"));
           user.portfolio = reverse(res.body.user.portfolio);
 
-          this.$set(this.$store.state.user, "portfolio", user.portfolio);
+          this.$store.state.user.portfolio = user.portfolio;
           sessionStorage.setItem("user", JSON.stringify(user));
 
           this.timer = setTimeout(poll, 60000);
@@ -189,7 +186,7 @@ export default {
     this.timer = setTimeout(poll, 60000)
   },
   // Clear the timer before the user clears the component so no requests are made outside of this route
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.timer);
     this.timer = 0;
   }
